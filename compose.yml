@@ -12,7 +12,7 @@ services:
     # ports of its own, so without Traefik nothing serves the stack
     # (see deployment-docker-compose.md).
     profiles: ["extras"]
-    image: traefik:v3.7
+    image: traefik:v3.8
     volumes:
       # Add Docker as a mounted volume, so that Traefik can read the labels of other services
       - /var/run/docker.sock:/var/run/docker.sock:ro
@@ -29,7 +29,7 @@ services:
       - --log
 
   db:
-    image: postgres:18
+    image: postgres:19
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
       interval: 10s
@@ -43,7 +43,7 @@ services:
       - POSTGRES_DB=app
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     # AOF every second: the trading switch, the start snapshot and commands
     # survive a crash, not only a clean stop. The named volume survives
     # `compose down` (docs/EXECUTION_RUNBOOK.md §5.2); a stack whose Redis still
